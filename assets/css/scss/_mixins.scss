@@ -1,0 +1,11 @@
+@mixin flex-center($direction: row, $gap: 0) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: $direction;
+  gap: $gap;
+}
+
+@mixin transition($item : all){
+  transition: $item .2s ease;
+}

@@ -1,0 +1,201 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'base' as *;
+@use 'components' as *;
+@use 'layouts' as *;
+
+
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+  
+body {
+  background-color: $color-bg;
+}
+
+
+.login-form-wrapper {
+  width: 60rem;
+  height: 25rem;
+  box-shadow: $drop-shadow;
+  background-color: white;
+  padding: 3.5rem 3rem;
+  border-radius: 2rem;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 1rem;
+
+  .login-logo-wrapper {
+    grid-area: 1 / 1 / 2 / 2;
+
+
+    .login-logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      h2 {
+        font-weight: 700;
+        font-size: 20px;
+      }
+
+      img {
+        height: 6.5rem;
+      }
+    }
+  }
+
+  .login-footer-wrapper {
+    grid-area: 2 / 1 / 3 / 2;
+    display: flex;
+    align-items: flex-end;
+
+    .login-footer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      i {
+        font-weight: 500;
+      }
+
+      img {
+        height: 4rem;
+      }
+    }
+  }
+
+
+  .login-form {
+    grid-area: 1 / 2 / 3 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    width: fit-content;
+    margin: auto;
+
+
+    .input-wrapper {
+      position: relative;
+      width: 17rem;
+
+      .input {
+        height: 2.5rem;
+        border: 1px solid $color-black;
+        border-radius: 0.25rem;
+
+        &:focus {
+          box-shadow: none;
+          border: 1px solid $color-primary;
+        }
+
+        &:focus+.label,
+        &:not(:placeholder-shown)+.label {
+          top: -5px;
+          left: 8px;
+          background-color: white;
+          font-size: .75rem;
+          box-shadow: none;
+          padding: 0 .25rem;
+        }
+
+        &:focus+.label {
+          color: $color-primary;
+          padding: 0 .25rem;
+
+        }
+
+      }
+
+      .label {
+        color: $color-placeholder;
+        position: absolute;
+        left: 16px;
+        top: 12px;
+        background-color: transparent;
+        font-size: 1rem;
+        line-height: 1;
+        transition: all .2s ease-out;
+      }
+    }
+
+
+
+    .custom-checkbox-container {
+      display: flex;
+      align-items: center;
+      align-self: flex-start;
+    }
+
+    .hidden-checkbox {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .custom-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      font-size: 1rem;
+      position: relative;
+
+      .checkmark-icon {
+        font-size: 1.25rem; // Size of the checkmark icon
+        line-height: 1;
+        transition: opacity 0.2s ease, color 0.2s ease;
+        opacity: 0;
+        color: white; // The color of the checkmark itself
+        position: absolute; // Position the checkmark inside the box
+        top: 0;
+        left: 0;
+        text-align: center;
+      }
+
+      // The custom box element
+      &::before {
+        box-sizing: border-box;
+        content: "";
+        display: block;
+        width: 1.25rem; // Box size
+        height: 1.25rem; // Box size
+        border: 1px solid $color-black; // Default border color
+        border-radius: 0.25rem;
+        margin-right: 0.25rem;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+        position: relative; 
+        flex-shrink: 0; 
+        background-color: white;
+      }
+    }
+
+    // State when the checkbox is actually checked
+    .hidden-checkbox:checked+.custom-checkbox-label {
+      &::before {
+        background-color: $color-primary;
+        border-color: $color-primary;
+      }
+      .checkmark-icon {
+        opacity: 1;
+      }
+    }
+  }
+
+  ::placeholder {
+    color: transparent;
+  }
+}

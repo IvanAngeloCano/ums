@@ -1,0 +1,79 @@
+@use 'mixins' as *;
+@use 'variables' as *;
+
+
+
+.section-main {
+  overflow: hidden;
+  position: relative;
+  height: 100vh;
+  width: 100%;
+
+  @include flex-center(column, 1rem)
+}
+
+.layout {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+
+  .layout-sidebar {
+    height: 100%;
+    width: 20rem;
+    background-color: $color-bg;
+  }
+
+  .layout-main-content {
+    height: 100%;
+    width: 100%;
+    @include flex-center();
+    padding: 1rem;
+
+    .card-wrapper {
+      height: 100%;
+      width: 100%;
+      @include flex-center(column, 1rem);
+      padding: 1rem;
+
+      border-radius: 1rem;
+      backdrop-filter: blur(1rem);
+      background: rgba(255, 255, 255, 0.486);
+      height: 100%;
+      width: 100%;
+      padding: 1rem;
+      display: flex;
+    }
+
+    .top-card {
+      border-radius: .5rem;
+      backdrop-filter: blur(1rem);
+      background: $color-primary;
+      height: auto;
+      width: 100%;
+      padding: 1rem;
+      @include flex-center();
+      justify-content: space-between;
+    }
+
+    .main-card {
+      border-radius: .5rem;
+      background: white;
+      height: 100%;
+      width: 100%;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      // box-shadow: $drop-shadow;
+
+
+      .test {
+        margin-left: auto;
+        width: 10rem;
+        height: 5rem;
+        background-color: $color-primary;
+        border-radius: .5rem;
+      }
+    }
+  }
+}
+
